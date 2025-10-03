@@ -2,51 +2,91 @@ package no.hvl.dat100.matriser;
 
 public class Matriser {
 
-	// a)
-	public static void skrivUt(int[][] matrise) {
-		
-		// TODO
-		throw new UnsupportedOperationException("Metoden skrivUt ikke implementert");
-	}
+    public static void skrivUt(int[][] matrise) {
+        for (int[] rad : matrise) {
+            for (int tall : rad) {
+                System.out.print(tall + " ");
+            }
+            System.out.println();
+        }
+    }
 
-	// b)
-	public static String tilStreng(int[][] matrise) {
+    public static String tilStreng(int[][] matrise) {
+        StringBuilder sb = new StringBuilder();
+        for (int[] rad : matrise) {
+            for (int tall : rad) {
+                sb.append(tall).append(" ");
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
 
-		// TODO
-		throw new UnsupportedOperationException("Metoden tilStreng ikke implementert");
-		
-	}
+    public static int[][] skaler(int tall, int[][] matrise) {
+        int antRader = matrise.length;
+        int antKolonner = matrise[0].length;
 
-	// c)
-	public static int[][] skaler(int tall, int[][] matrise) {
-		
-		// TODO
-		throw new UnsupportedOperationException("Metoden skaler ikke implementert");
-	
-	}
+        int[][] resultat = new int[antRader][antKolonner];
 
-	// d)
-	public static boolean erLik(int[][] a, int[][] b) {
+        for (int i = 0; i < antRader; i++) {
+            for (int j = 0; j < antKolonner; j++) {
+                resultat[i][j] = matrise[i][j] * tall;
+            }
+        }
+        return resultat;
+    }
 
-		// TODO
-		throw new UnsupportedOperationException("Metoden erLik ikke implementert");
-		
-	}
-	
-	// e)
-	public static int[][] speile(int[][] matrise) {
+    public static boolean erLik(int[][] a, int[][] b) {
+        if (a.length != b.length) {
+            return false;
+        }
 
-		// TODO
+        for (int i = 0; i < a.length; i++) {
+            if (a[i].length != b[i].length) {
+                return false;
+            }
+            for (int j = 0; j < a[i].length; j++) {
+                if (a[i][j] != b[i][j]) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
 
-		throw new UnsupportedOperationException("Metoden speile ikke implementert");
-	
-	}
 
-	// f)
-	public static int[][] multipliser(int[][] a, int[][] b) {
+    public static int[][] speile(int[][] matrise) {
+        int rader = matrise.length;
+        int kolonner = matrise[0].length;
 
-		// TODO
-		throw new UnsupportedOperationException("Metoden multipliser ikke implementert");
-	
-	}
+        int[][] transponert = new int[kolonner][rader];
+
+        for (int i = 0; i < rader; i++) {
+            for (int j = 0; j < kolonner; j++) {
+                transponert[j][i] = matrise[i][j];
+            }
+        }
+
+        return transponert;
+    }
+
+
+    public static int[][] multipliser(int[][] a, int[][] b) {
+        int raderA = a.length;
+        int kolonnerA = a[0].length;
+        int kolonnerB = b[0].length;
+
+        int[][] resultat = new int[raderA][kolonnerB];
+
+        for (int i = 0; i < raderA; i++) {
+            for (int j = 0; j < kolonnerB; j++) {
+                int sum = 0;
+                for (int k = 0; k < kolonnerA; k++) {
+                    sum += a[i][k] * b[k][j];
+                }
+                resultat[i][j] = sum;
+            }
+        }
+        return resultat;
+    }
 }
